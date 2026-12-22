@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Dancing Script", "Segoe Script", cursive;
+  --font-signature: "Great Vibes", "Brush Script MT", cursive;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #1a050c;
+  color: #f7efe2;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-serif);
+  overflow-x: hidden;
+}
+
+/* Prevent the page from jumping while heavy animations mount */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Soft, elegant text selection */
+::selection {
+  background: rgba(183, 110, 121, 0.4);
+  color: #fff;
+}
+
+/* Reusable glassy romantic panel */
+.glass-panel {
+  background: linear-gradient(
+    160deg,
+    rgba(247, 239, 226, 0.06),
+    rgba(110, 20, 35, 0.12)
+  );
+  border: 1px solid rgba(216, 180, 106, 0.18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Gold foil gradient text */
+.gold-text {
+  background: linear-gradient(100deg, #e8cf9a 0%, #d8b46a 35%, #f6e7c1 55%, #c9a24b 80%, #e8cf9a 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+/* Ivory paper texture (subtle) */
+.paper-texture {
+  background-color: #fbf5ea;
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(183, 110, 121, 0.05), transparent 40%),
+    radial-gradient(circle at 80% 85%, rgba(110, 20, 35, 0.05), transparent 45%),
+    repeating-linear-gradient(0deg, rgba(120, 90, 60, 0.018) 0px, rgba(120, 90, 60, 0.018) 1px, transparent 1px, transparent 3px);
+}
+
+/* Heart-shaped floating particle */
+.heart-shape {
+  width: 14px;
+  height: 14px;
+  position: relative;
+  transform: rotate(-45deg);
+}
+.heart-shape::before,
+.heart-shape::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border-radius: 50%;
+}
+.heart-shape::before {
+  top: -7px;
+  left: 0;
+}
+.heart-shape::after {
+  left: 7px;
+  top: 0;
+}
+
+/* Letter handwriting char — invisible until written */
+.letter-char {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0;
+  will-change: opacity;
+}
+.letter-char.written {
+  opacity: 1;
+}
+
+/* Envelope + paper 3D helpers */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.perspective {
+  perspective: 1400px;
+}
+
+/* Reduce motion: disable decorative motion, keep content readable */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+  .gold-text {
+    animation: none;
+  }
+  .animate-glowPulse,
+  .animate-floatUp,
+  .animate-drift,
+  .animate-shimmer {
+    animation: none !important;
+  }
+}
