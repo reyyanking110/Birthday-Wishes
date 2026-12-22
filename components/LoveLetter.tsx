@@ -53,7 +53,7 @@ export default function LoveLetter({
 
     setPhase("opening");
     const t1 = setTimeout(() => setPhase("reveal"), 950);
-    const t2 = setTimeout(() => setPhase("writing"), 2100);
+    const t2 = setTimeout(() => setPhase("writing"), 2250);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);

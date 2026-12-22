@@ -122,6 +122,8 @@ export default function MusicPlayer() {
   const toggle = async () => {
     if (!playing) {
       if (modeRef.current === "mp3" && audioRef.current) {
+        audioRef.current.muted = muted;
+        audioRef.current.volume = muted ? 0 : 0.85;
         await audioRef.current.play();
         setPlaying(true);
         return;
@@ -169,6 +171,7 @@ export default function MusicPlayer() {
     setMuted(next);
     if (modeRef.current === "mp3" && audioRef.current) {
       audioRef.current.muted = next;
+      audioRef.current.volume = next ? 0 : 0.85;
     } else if (modeRef.current === "synth") {
       // drive the gain directly with the NEW mute value (state hasn't updated yet)
       const m = masterRef.current;

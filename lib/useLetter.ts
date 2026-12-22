@@ -33,6 +33,25 @@ export function useLetter(): {
       /* ignore malformed storage */
     }
     setReady(true);
+
+    // stay in sync if the owner edits the letter in another tab (/admin)
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== LETTER_STORAGE_KEY) return;
+      try {
+        if (!e.newValue) {
+          setLetter(defaultLetter);
+          return;
+        }
+        setLetter({
+          ...defaultLetter,
+          ...(JSON.parse(e.newValue) as Partial<LetterConfig>),
+        });
+      } catch {
+        /* ignore malformed storage */
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   const saveLetter = (next: LetterConfig) => {

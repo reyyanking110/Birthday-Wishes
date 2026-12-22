@@ -45,9 +45,10 @@ export default function HandWriting({
   const prevWritten = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const started = useRef(false);
+  const handSizeRef = useRef(160);
+  const readyRef = useRef(false);
 
   const [handSize, setHandSize] = useState(160);
-  const [ready, setReady] = useState(false);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -82,7 +83,7 @@ export default function HandWriting({
       const r = el.getBoundingClientRect();
       pos.push({
         x: r.left - sRect.left,
-        y: r.top - sRect.top + r.height * 0.78, // pen rests on the baseline
+        y: r.top - sRect.top + r.height * 0.72, // pen rests on the baseline
         h: r.height,
       });
     }
@@ -107,8 +108,9 @@ export default function HandWriting({
       return;
     }
 
-    const tipX = (NIB_TIP.x / NIB_TIP.vb) * handSize;
-    const tipY = (NIB_TIP.y / NIB_TIP.vb) * handSize;
+    const hs = handSizeRef.current;
+    const tipX = (NIB_TIP.x / NIB_TIP.vb) * hs;
+    const tipY = (NIB_TIP.y / NIB_TIP.vb) * hs;
 
     const moveHand = (px: number, py: number) => {
       animate(x, px - tipX, WRITE_SPRING);
@@ -124,7 +126,7 @@ export default function HandWriting({
         const stage = stageRef.current!;
         animate(op, 0, { duration: 0.9 });
         animate(x, stage.clientWidth * 0.6, { duration: 1.0, ...ENTRY_SPRING });
-        animate(y, stage.clientHeight + handSize * 0.4, { duration: 1.0, ...ENTRY_SPRING });
+        animate(y, stage.clientHeight + hs * 0.4, { duration: 1.0, ...ENTRY_SPRING });
         if (sigRef.current) {
           animate(sigRef.current, { opacity: 1, y: 0 }, { duration: 1.1, delay: 0.5 });
         }
@@ -133,7 +135,11 @@ export default function HandWriting({
       }
 
       revealUpTo(i);
-      moveHand(pos[i].x, pos[i].y);
+      // Lead the pen one glyph ahead: it is already travelling onto the next
+      // character while this one is being drawn, so ink never appears ahead
+      // of the nib.
+      const target = i + 1 < total ? pos[i + 1] : pos[i];
+      moveHand(target.x, target.y);
 
       const ch = flat[i];
       let delay = BASE;
@@ -166,12 +172,14 @@ export default function HandWriting({
     const stage = stageRef.current;
     if (stage) {
       const w = stage.clientWidth || 360;
-      setHandSize(clamp(w * 0.4, 110, 210));
+      const hs = clamp(w * 0.4, 110, 210);
+      handSizeRef.current = hs;
+      setHandSize(hs);
     }
 
     const begin = () => {
       const measured = measure();
-      setReady(true);
+      readyRef.current = true;
       if (!measured) {
         revealUpTo(total - 1);
         if (sigRef.current) animate(sigRef.current, { opacity: 1, y: 0 }, { duration: 0.6 });
@@ -179,8 +187,9 @@ export default function HandWriting({
         return;
       }
 
-      const tipX = (NIB_TIP.x / NIB_TIP.vb) * handSize;
-      const tipY = (NIB_TIP.y / NIB_TIP.vb) * handSize;
+      const hsNow = handSizeRef.current;
+      const tipX = (NIB_TIP.x / NIB_TIP.vb) * hsNow;
+      const tipY = (NIB_TIP.y / NIB_TIP.vb) * hsNow;
       const stageEl = stageRef.current!;
       const start = positions.current[0];
 
@@ -194,7 +203,7 @@ export default function HandWriting({
 
       // hand enters from the bottom-right corner, then settles on the paper
       x.set(stageEl.clientWidth * 0.62);
-      y.set(stageEl.clientHeight + handSize * 0.2);
+      y.set(stageEl.clientHeight + hsNow * 0.2);
       op.set(0);
       timer.current = setTimeout(() => {
         animate(op, 1, { duration: 0.4 });
@@ -205,17 +214,36 @@ export default function HandWriting({
     };
 
     let cancelled = false;
-    if (typeof document !== "undefined" && (document as any).fonts?.ready) {
-      (document as any).fonts.ready.then(() => {
-        if (!cancelled) begin();
-      });
-    } else {
-      begin();
-    }
+    const fontsP: Promise<unknown> =
+      typeof document !== "undefined" && (document as any).fonts?.ready
+        ? (document as any).fonts.ready
+        : Promise.resolve();
+    fontsP.then(() => {
+      if (cancelled) return;
+      // Double rAF: give the paper's unfold transform a beat to fully settle
+      // before measuring glyph positions, so nib alignment is exact.
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          if (!cancelled) begin();
+        })
+      );
+    });
 
-    // re-measure on resize without restarting the animation
+    // Re-measure on resize without restarting the animation, and keep the
+    // hand snapped to the glyph currently being written.
     const ro = new ResizeObserver(() => {
-      if (started.current && ready) measure();
+      if (!readyRef.current) return;
+      const st = stageRef.current;
+      if (!st) return;
+      const hs = clamp((st.clientWidth || 360) * 0.4, 110, 210);
+      handSizeRef.current = hs;
+      setHandSize(hs);
+      if (!measure()) return;
+      const p = positions.current[Math.min(prevWritten.current, total - 1)];
+      if (p) {
+        x.set(p.x - (NIB_TIP.x / NIB_TIP.vb) * hs);
+        y.set(p.y - (NIB_TIP.y / NIB_TIP.vb) * hs);
+      }
     });
     if (stage) ro.observe(stage);
 

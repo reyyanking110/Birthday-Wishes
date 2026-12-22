@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, Check, Heart, RotateCcw, Save } from "lucide-react";
 import Background from "@/components/Background";
 import { useLetter } from "@/lib/useLetter";
-import type { LetterConfig } from "@/lib/letterConfig";
+import { defaultLetter, type LetterConfig } from "@/lib/letterConfig";
 
 /**
  * Owner's letter editor.
@@ -34,6 +34,7 @@ export default function AdminPage() {
 
   const handleReset = () => {
     resetLetter();
+    setDraft(defaultLetter);
   };
 
   const field =

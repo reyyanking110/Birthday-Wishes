@@ -150,10 +150,10 @@ export default function RosePetalsCanvas({
 
     function targetCount() {
       const area = width * height;
-      let n = Math.round((area / 26000) * density);
-      if (width < 640) n = Math.round(n * 0.55);
-      else if (width < 1024) n = Math.round(n * 0.8);
-      return Math.max(10, Math.min(90, n));
+      let n = Math.round((area / 17000) * density);
+      if (width < 640) n = Math.round(n * 0.8);
+      else if (width < 1024) n = Math.round(n * 0.9);
+      return Math.max(16, Math.min(90, n));
     }
 
     function spawn(initial: boolean): Petal {
@@ -245,7 +245,10 @@ export default function RosePetalsCanvas({
       }
     };
 
-    const onResize = () => resize();
+    const onResize = () => {
+      resize();
+      if (reduced) drawStatic();
+    };
 
     resize();
     if (reduced) {
