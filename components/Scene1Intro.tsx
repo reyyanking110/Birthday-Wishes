@@ -4,9 +4,11 @@ import { motion } from "framer-motion";
 import { ArrowDown, Sparkles } from "lucide-react";
 
 export default function Scene1Intro({
+  headline = "Happy Birthday",
   name,
   onBegin,
 }: {
+  headline?: string;
   name: string;
   onBegin: () => void;
 }) {
@@ -50,7 +52,7 @@ export default function Scene1Intro({
           className="gold-text font-display font-semibold leading-[0.95]"
           style={{ fontSize: "clamp(44px, 11vw, 116px)" }}
         >
-          Happy Birthday
+          {headline}
         </motion.h1>
 
         <motion.div variants={item} className="mt-2">
@@ -59,7 +61,7 @@ export default function Scene1Intro({
             style={{
               fontSize: "clamp(60px, 17vw, 170px)",
               lineHeight: 1,
-              textShadow: "0 6px 30px rgba(244,201,211,0.25)",
+              textShadow: "0 6px 30px rgb(var(--c-rose-blush) / 0.25)",
             }}
           >
             {name} <span className="text-champagne-light">♡</span>
@@ -94,7 +96,7 @@ export default function Scene1Intro({
         className="pointer-events-none absolute bottom-0 left-1/2 h-64 w-[120%] -translate-x-1/2 rounded-[50%]"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(216,180,106,0.18), transparent 70%)",
+            "radial-gradient(ellipse at center, rgb(var(--c-champagne) / 0.18), transparent 70%)",
         }}
       />
     </section>

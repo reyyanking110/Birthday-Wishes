@@ -47,12 +47,14 @@ export default function HandWriting({
   const started = useRef(false);
   const handSizeRef = useRef(160);
   const readyRef = useRef(false);
+  const lastTarget = useRef<{ x: number; y: number } | null>(null);
 
   const [handSize, setHandSize] = useState(160);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const op = useMotionValue(0);
+  const rot = useMotionValue(6);
 
   const lines = text.split("\n");
   const lineStart = (() => {
@@ -115,6 +117,10 @@ export default function HandWriting({
     const moveHand = (px: number, py: number) => {
       animate(x, px - tipX, WRITE_SPRING);
       animate(y, py - tipY, WRITE_SPRING);
+      // The wrist leans into the direction of travel, like real handwriting.
+      const dx = lastTarget.current ? px - lastTarget.current.x : 0;
+      animate(rot, clamp(dx * 0.045, -8, 8), WRITE_SPRING);
+      lastTarget.current = { x: px, y: py };
     };
 
     // place pen at the very first glyph
@@ -125,6 +131,7 @@ export default function HandWriting({
         // letter complete → hand slowly withdraws, signature appears
         const stage = stageRef.current!;
         animate(op, 0, { duration: 0.9 });
+        animate(rot, 16, { duration: 1.0, ...ENTRY_SPRING });
         animate(x, stage.clientWidth * 0.6, { duration: 1.0, ...ENTRY_SPRING });
         animate(y, stage.clientHeight + hs * 0.4, { duration: 1.0, ...ENTRY_SPRING });
         if (sigRef.current) {
@@ -207,6 +214,7 @@ export default function HandWriting({
       op.set(0);
       timer.current = setTimeout(() => {
         animate(op, 1, { duration: 0.4 });
+        animate(rot, 2, ENTRY_SPRING);
         animate(x, start.x - tipX, ENTRY_SPRING);
         animate(y, start.y - tipY, ENTRY_SPRING);
         timer.current = setTimeout(runWriting, 1050);
@@ -243,6 +251,8 @@ export default function HandWriting({
       if (p) {
         x.set(p.x - (NIB_TIP.x / NIB_TIP.vb) * hs);
         y.set(p.y - (NIB_TIP.y / NIB_TIP.vb) * hs);
+        rot.set(0);
+        lastTarget.current = { x: p.x, y: p.y };
       }
     });
     if (stage) ro.observe(stage);
@@ -323,7 +333,7 @@ export default function HandWriting({
       {/* The moving hand + pen */}
       <motion.div
         className="pointer-events-none absolute left-0 top-0 z-40"
-        style={{ x, y, opacity: op, width: handSize, height: handSize }}
+        style={{ x, y, rotate: rot, opacity: op, width: handSize, height: handSize }}
       >
         <HandSvg />
       </motion.div>

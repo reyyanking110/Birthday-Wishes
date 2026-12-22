@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Happy Birthday, Hoor ♡",
+  title: "Birthday Wishes — Create a Personalized Birthday Surprise",
   description:
-    "A premium, interactive romantic birthday surprise — a cinematic letter written just for Hoor.",
+    "A cinematic birthday film — falling petals, a wax-sealed letter written by hand with your words. Personalize it, style it, and share it with a single link.",
 };
 
 export const viewport: Viewport = {

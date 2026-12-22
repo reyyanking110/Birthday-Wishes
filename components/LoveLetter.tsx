@@ -53,7 +53,7 @@ export default function LoveLetter({
 
     setPhase("opening");
     const t1 = setTimeout(() => setPhase("reveal"), 950);
-    const t2 = setTimeout(() => setPhase("writing"), 2250);
+    const t2 = setTimeout(() => setPhase("writing"), 2400);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
@@ -82,7 +82,15 @@ export default function LoveLetter({
           className="absolute inset-0 rounded-2xl opacity-40"
           style={{
             background:
-              "linear-gradient(135deg, transparent 47%, rgba(110,20,35,0.18) 49%, transparent 51%), linear-gradient(45deg, transparent 47%, rgba(110,20,35,0.18) 49%, transparent 51%)",
+              "linear-gradient(135deg, transparent 47%, rgb(var(--c-burgundy) / 0.18) 49%, transparent 51%), linear-gradient(45deg, transparent 47%, rgb(var(--c-burgundy) / 0.18) 49%, transparent 51%)",
+          }}
+        />
+        {/* shadow inside the envelope mouth — sells the depth when open */}
+        <div
+          className="absolute inset-x-0 top-0 h-[42%] rounded-t-2xl"
+          style={{
+            background:
+              "linear-gradient(180deg, rgb(var(--c-burgundy-ink) / 0.22), transparent)",
           }}
         />
         {/* the rotating flap (with wax seal at its tip) */}
@@ -93,8 +101,8 @@ export default function LoveLetter({
             transformOrigin: "top center",
             clipPath: "polygon(0 0, 100% 0, 50% 100%)",
             background:
-              "linear-gradient(180deg, #fbf5ea 0%, #efe3cf 70%, #e3d2b6 100%)",
-            boxShadow: "inset 0 -6px 14px rgba(110,20,35,0.12)",
+              "linear-gradient(180deg, rgb(var(--c-ivory-warm)) 0%, rgb(var(--c-ivory-deep)) 72%, rgb(var(--c-ivory-deep) / 0.85) 100%)",
+            boxShadow: "inset 0 -6px 14px rgb(var(--c-burgundy) / 0.12)",
             zIndex: 6,
           }}
           animate={flapAnim[phase]}
@@ -105,7 +113,7 @@ export default function LoveLetter({
             className="absolute left-1/2 top-[88%] flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full"
             style={{
               background:
-                "radial-gradient(circle at 35% 30%, #b9303f, #7a1422 70%)",
+                "radial-gradient(circle at 35% 30%, rgb(var(--c-burgundy-rich) / 0.95), rgb(var(--c-burgundy)) 72%)",
               boxShadow: "0 3px 8px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.3)",
             }}
           >
@@ -121,7 +129,7 @@ export default function LoveLetter({
         className="relative"
         style={{ transformStyle: "preserve-3d", zIndex: 30 }}
         animate={paperAnim[phase]}
-        transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ type: "spring", stiffness: 70, damping: 20, mass: 1 }}
       >
         {showWriting ? (
           <HandWriting
