@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="Happy Birthday Hoor — animated banner with falling rose petals">
+  <title>Happy Birthday, Hoor</title>
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="38%" r="85%">
+      <stop offset="0%" stop-color="#4d1020"/>
+      <stop offset="45%" stop-color="#2c0a14"/>
+      <stop offset="100%" stop-color="#14030a"/>
+    </radialGradient>
+    <radialGradient id="vign" cx="50%" cy="50%" r="72%">
+      <stop offset="62%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.5"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="-1" y1="0" x2="0" y2="0.35">
+      <stop offset="0" stop-color="#b98c3e"/>
+      <stop offset="0.38" stop-color="#e6c67f"/>
+      <stop offset="0.52" stop-color="#fdf3d8"/>
+      <stop offset="0.66" stop-color="#dcb968"/>
+      <stop offset="1" stop-color="#a37c33"/>
+      <animate attributeName="x1" values="-1;1" dur="5.5s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0;2" dur="5.5s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="ruleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d8b46a" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#d8b46a" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#d8b46a" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="bokehGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#d8b46a" stop-opacity="0.5"/>
+      <stop offset="0.65" stop-color="#d8b46a" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#d8b46a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bokehRose" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#c9788a" stop-opacity="0.5"/>
+      <stop offset="0.65" stop-color="#c9788a" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#c9788a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bokehDeep" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#8c1c2b" stop-opacity="0.55"/>
+      <stop offset="0.65" stop-color="#8c1c2b" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#8c1c2b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="heartGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2b8c6"/>
+      <stop offset="1" stop-color="#b76e79"/>
+    </linearGradient>
+    <g id="petalShape">
+      <path d="M-2.5,-13.5 C-1,-15.5 1,-15.5 2.5,-13.5 C6,-9 10.5,-1 9,7 C7.8,12.5 3.5,16 0,16 C-3.5,16 -7.8,12.5 -9,7 C-10.5,-1 -6,-9 -2.5,-13.5 Z"/>
+      <path d="M0,13.5 C0.8,6 0.8,-4 0,-11" fill="none" stroke="#4a0a16" stroke-opacity="0.30" stroke-width="1.1" stroke-linecap="round"/>
+    </g>
+    <path id="sparkShape" d="M0,-6 L1.4,-1.4 L6,0 L1.4,1.4 L0,6 L-1.4,1.4 L-6,0 L-1.4,-1.4 Z"/>
+    <path id="heartShape" d="M0,10 C-9,2 -14,-3 -14,-8 C-14,-13 -10.5,-16 -6.4,-16 C-3.4,-16 -1,-14.2 0,-11.8 C1,-14.2 3.4,-16 6.4,-16 C10.5,-16 14,-13 14,-8 C14,-3 9,2 0,10 Z"/>
+  </defs>
+
+  <rect width="1200" height="440" fill="url(#bgGrad)"/>
+  <circle cx="150" cy="80" r="90" fill="url(#bokehGold)" opacity="0.50">
+  <animate attributeName="opacity" values="0.50;0.80;0.50" dur="7s" repeatCount="indefinite"/>
+</circle>
+<circle cx="1050" cy="110" r="120" fill="url(#bokehRose)" opacity="0.65">
+  <animate attributeName="opacity" values="0.65;1.00;0.65" dur="9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="980" cy="340" r="80" fill="url(#bokehGold)" opacity="0.40">
+  <animate attributeName="opacity" values="0.40;0.64;0.40" dur="8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="220" cy="350" r="100" fill="url(#bokehDeep)" opacity="0.80">
+  <animate attributeName="opacity" values="0.80;1.00;0.80" dur="10s" repeatCount="indefinite"/>
+</circle>
+<circle cx="600" cy="40" r="70" fill="url(#bokehRose)" opacity="0.35">
+  <animate attributeName="opacity" values="0.35;0.56;0.35" dur="6s" repeatCount="indefinite"/>
+</circle>
+<circle cx="60" cy="210" r="60" fill="url(#bokehRose)" opacity="0.50">
+  <animate attributeName="opacity" values="0.50;0.80;0.50" dur="8s" repeatCount="indefinite"/>
+</circle>
+  <rect width="1200" height="440" fill="url(#vign)"/>
+
+  <!-- distant petals -->
+  <g opacity="0.55" transform="translate(15,184)">
+  <animateTransform attributeName="transform" type="translate" values="36.57132785270694,-30;-14.244605121658338,470" dur="17.5s" begin="-7.5s" repeatCount="indefinite"/>
+  <g transform="scale(0.78)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-30;46;-30" dur="4.1s" begin="-7.5s" repeatCount="indefinite"/>
+      <use href="#petalShape" fill="#d47f8f"/>
+    </g>
+  </g>
+</g>
+<g opacity="0.71" transform="translate(144,52)">
+  <animateTransform attributeName="transform" type="translate" values="156.2050360522742,-30;79.23719404401612,470" dur="14.1s" begin="-2.3s" repeatCount="indefinite"/>
+  <g transform="scale(0.99)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-3;73;-3" dur="4.2s" begin="-2.3s" repeatCount="indefinite"/>
+      <use href="#petalShape" fill="#d47f8f"/>
+    </g>
+  </g>
+</g>
+<g opacity="0.68" transform="translate(282,52)">
+  <animateTransform attributeName="transform" type="translate" values="289.4625602410408,-30;245.23713758840967,470" dur="15.3s" begin="-2.5s" repeatCount="indefinite"/>
+  <g transform="scale(0.73)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-35;41;-35" dur="3.0s" begin="-2.5s" repeatCount="indefinite"/>
+      <use href="#petalShape" fill="#e29bb0"/>
+    </g>
+  </g>
+</g>
+<g opacity="0.61" transform="translate(346,327)">
+  <animateTransform attributeName="transform" type="translate" values="371.17250211660524,-30;335.64009057463227,470" dur="13.3s" begin="-9.5s" repeatCount="indefinite"/>
+  <g transform="scale(0.83)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-62;14;-62" dur="3.4s" begin="-9.5s" repeatCount="indefinite"/>
+      <use href="#petalShape" fill="#c95d6d"/>
+    </g>
+  </g>
+</g>
+<g opacity="0.56" transform="translate(407,412)">
+  <animateTransform attributeName="transform" type="translate" values="468.9277514751682,-30;398.3991544516402,470" dur="18.0s" begin="-15.9s" repeatCount="indefinite"/>
+  <g transform="scale(0.84)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-19;57;-19" dur="4.8s" begin="-15.9s" repeatCount="indefinite"/>
+      <use href="#petalShape" fill="#e29bb0"/>
+    </g>
+  </g>
+</g>
+<g opacity="0.4" transform="translate(539,42)">
+  <animateTransform attributeName="transform" type="translate" values="546.1421376843459,-30;495.5620959303993,470" dur="11.8s" begin="-1.7s" repeatCount="indefinite"/>
+  <g transform="scale(0.71)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-77;-1;-77" dur="3.6s" begin="-1.7s" repeatCount="indefinite"/>
+      <use href="#petalShape" fill="#b76e79"/>
+    </g>
+  </g>
+</g>
+<g opacity="0.49" transform="translate(665,19)">
+  <animateTransform attributeName="transform" type="translate" values="667.099653860532,-30;640.8186888278248,470" dur="14.3s" begin="-15.7s" repeatCount="indefinite"/>
+  <g transform="scale(0.98)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-76;0;-76" dur="3.9s" begin="-15.7s" repeatCount="indefinite"/>
+      <use href="#petalShape" fill="#b76e79"/>
+    </g>
+  </g>
+</g>
+<g opacity="0.55" transform="translate(721,312)">
+  <animateTransform attributeName="transform" type="translate" values="766.2743822813562,-30;699.5553760637906,470" dur="17.7s" begin="-12.1s" repeatCount="indefinite"/>
+  <g transform="scale(0.75)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-61;15;-61" dur="3.3s" begin="-12.1s" repeatCount="indefinite"/>
+      <use href="#petalShape" fill="#c95d6d"/>
+    </g>
+  </g>
+</g>
+<g opacity="0.44" transform="translate(875,299)">
+  <animateTransform attributeName="transform" type="translate" values="903.05127701754,-30;860.7966979439817,470" dur="12.3s" begin="-8.1s" repeatCount="indefinite"/>
+  <g transform="scale(0.89)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-14;62;-14" dur="5.2s" begin="-8.1s" repeatCount="indefinite"/>
+      <use href="#petalShape" fill="#e8cf9a"/>
+    </g>
+  </g>
+</g>
+<g opacity="0.46" transform="translate(991,71)">
+  <animateTransform attributeName="transform" type="translate" values="1006.2944044417424,-30;931.1950015523786,470" dur="12.9s" begin="-15.5s" repeatCount="indefinite"/>
+  <g transform="scale(1.1)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-56;20;-56" dur="4.8s" begin="-15.5s" repeatCount="indefinite"/>
+      <use href="#petalShape" fill="#e29bb0"/>
+    </g>
+  </g>
+</g>
+<g opacity="0.51" transform="translate(1153,-7)">
+  <animateTransform attributeName="transform" type="translate" values="1155.700171869361,-30;1107.8414665344628,470" dur="15.0s" begin="-0.7s" repeatCount="indefinite"/>
+  <g transform="scale(0.7)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-43;33;-43" dur="3.3s" begin="-0.7s" repeatCount="indefinite"/>
+      <use href="#petalShape" fill="#d47f8f"/>
+    </g>
+  </g>
+</g>
+
+  <!-- sparkles -->
+  <g opacity="0" transform="translate(578,279) scale(1.25)">
+  <animate attributeName="opacity" values="0;0.42;0" keyTimes="0;0.5;1" dur="3.7s" begin="-0.3s" repeatCount="indefinite"/>
+  <use href="#sparkShape" fill="#e8cf9a"/>
+</g>
+<g opacity="0" transform="translate(869,74) scale(0.87)">
+  <animate attributeName="opacity" values="0;0.37;0" keyTimes="0;0.5;1" dur="3.3s" begin="-1.0s" repeatCount="indefinite"/>
+  <use href="#sparkShape" fill="#e8cf9a"/>
+</g>
+<g opacity="0" transform="translate(633,391) scale(0.90)">
+  <animate attributeName="opacity" values="0;0.51;0" keyTimes="0;0.5;1" dur="2.6s" begin="-0.6s" repeatCount="indefinite"/>
+  <use href="#sparkShape" fill="#e8cf9a"/>
+</g>
+<g opacity="0" transform="translate(852,233) scale(0.98)">
+  <animate attributeName="opacity" values="0;0.67;0" keyTimes="0;0.5;1" dur="4.4s" begin="-2.4s" repeatCount="indefinite"/>
+  <use href="#sparkShape" fill="#e8cf9a"/>
+</g>
+<g opacity="0" transform="translate(446,159) scale(0.74)">
+  <animate attributeName="opacity" values="0;0.38;0" keyTimes="0;0.5;1" dur="2.5s" begin="-2.4s" repeatCount="indefinite"/>
+  <use href="#sparkShape" fill="#e8cf9a"/>
+</g>
+<g opacity="0" transform="translate(396,98) scale(0.73)">
+  <animate attributeName="opacity" values="0;0.48;0" keyTimes="0;0.5;1" dur="2.6s" begin="-1.8s" repeatCount="indefinite"/>
+  <use href="#sparkShape" fill="#e8cf9a"/>
+</g>
+<g opacity="0" transform="translate(1071,308) scale(0.75)">
+  <animate attributeName="opacity" values="0;0.47;0" keyTimes="0;0.5;1" dur="2.7s" begin="-3.9s" repeatCount="indefinite"/>
+  <use href="#sparkShape" fill="#e8cf9a"/>
+</g>
+<g opacity="0" transform="translate(571,77) scale(1.00)">
+  <animate attributeName="opacity" values="0;0.36;0" keyTimes="0;0.5;1" dur="4.2s" begin="-3.8s" repeatCount="indefinite"/>
+  <use href="#sparkShape" fill="#e8cf9a"/>
+</g>
+<g opacity="0" transform="translate(76,282) scale(0.75)">
+  <animate attributeName="opacity" values="0;0.38;0" keyTimes="0;0.5;1" dur="3.2s" begin="-0.0s" repeatCount="indefinite"/>
+  <use href="#sparkShape" fill="#e8cf9a"/>
+</g>
+
+  <!-- eyebrow -->
+  <rect x="322" y="66" width="138" height="1.6" fill="url(#ruleGrad)"/>
+  <rect x="740" y="66" width="138" height="1.6" fill="url(#ruleGrad)"/>
+  <text x="600" y="73" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="19" letter-spacing="7" fill="#e8cf9a" opacity="0.92">A BIRTHDAY FILM</text>
+
+  <!-- title -->
+  <text x="600" y="158" text-anchor="middle" textLength="880" lengthAdjust="spacingAndGlyphs" font-family="Georgia, 'Playfair Display', 'Times New Roman', serif" font-weight="bold" font-size="98" fill="url(#gold)">Happy Birthday</text>
+
+  <!-- name -->
+  <text x="592" y="296" text-anchor="middle" textLength="500" lengthAdjust="spacingAndGlyphs" font-family="'Snell Roundhand','Segoe Script','Brush Script MT',cursive" font-size="116" fill="#f4c9d3">Hoor</text>
+  <g transform="translate(898,240)">
+    <animateTransform attributeName="transform" type="scale" values="1;1.18;1" dur="2.2s" repeatCount="indefinite" additive="sum"/>
+    <use href="#heartShape" fill="url(#heartGrad)" transform="scale(1.5)"/>
+  </g>
+  
+  <!-- divider -->
+  <rect x="390" y="322" width="420" height="1.6" fill="url(#ruleGrad)"/>
+  <rect x="594" y="316" width="12" height="12" transform="rotate(45 600 322)" fill="#d8b46a"/>
+  <use href="#heartShape" fill="#e29bb0" opacity="0.85" transform="translate(468,323) scale(0.55)"/>
+  <use href="#heartShape" fill="#e29bb0" opacity="0.85" transform="translate(732,323) scale(0.55)"/>
+
+  <!-- cycling subtitle -->
+  <g font-family="Georgia, 'Cormorant Garamond', serif" font-style="italic" font-size="29" fill="#f7efe2" opacity="0.85" text-anchor="middle">
+    <text x="600" y="372" opacity="1"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.045;0.29;0.335;1" dur="12s" repeatCount="indefinite"/>A love letter, written by hand — just for Hoor</text>
+    <text x="600" y="372" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.335;0.38;0.625;0.67;1" dur="12s" repeatCount="indefinite"/>Rose petals that never stop falling</text>
+    <text x="600" y="372" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.67;0.715;0.955;1" dur="12s" repeatCount="indefinite"/>A little film of love, made to be replayed</text>
+  </g>
+
+  <!-- near petals -->
+  <g opacity="0.85" transform="translate(64,-34)">
+  <animateTransform attributeName="transform" type="translate" values="64.44871438984195,-40;3.841713325296034,470" dur="16.8s" begin="-0.2s" repeatCount="indefinite"/>
+  <g transform="scale(1.51)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-26;50;-26" dur="4.2s" begin="-0.2s" repeatCount="indefinite"/>
+      <use href="#petalShape" fill="#d47f8f"/>
+    </g>
+  </g>
+</g>
+<g opacity="0.85" transform="translate(1060,426)">
+  <animateTransform attributeName="transform" type="translate" values="1116.185686814492,-40;1054.412934024533,470" dur="13.9s" begin="-12.7s" repeatCount="indefinite"/>
+  <g transform="scale(1.54)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-63;13;-63" dur="5.2s" begin="-12.7s" repeatCount="indefinite"/>
+      <use href="#petalShape" fill="#b76e79"/>
+    </g>
+  </g>
+</g>
+<g opacity="0.85" transform="translate(1102,141)">
+  <animateTransform attributeName="transform" type="translate" values="1113.0896789542471,-40;1082.7882178962357,470" dur="16.6s" begin="-5.9s" repeatCount="indefinite"/>
+  <g transform="scale(1.93)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-84;-8;-84" dur="3.6s" begin="-5.9s" repeatCount="indefinite"/>
+      <use href="#petalShape" fill="#e29bb0"/>
+    </g>
+  </g>
+</g>
+<g opacity="0.85" transform="translate(1081,86)">
+  <animateTransform attributeName="transform" type="translate" values="1088.741645057106,-40;1055.808948161187,470" dur="16.6s" begin="-4.1s" repeatCount="indefinite"/>
+  <g transform="scale(1.48)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-16;60;-16" dur="3.8s" begin="-4.1s" repeatCount="indefinite"/>
+      <use href="#petalShape" fill="#e29bb0"/>
+    </g>
+  </g>
+</g>
+</svg>
