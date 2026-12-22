@@ -1,5 +1,5 @@
 {
-  "name": "hoor-birthday",
+  "name": "birthday-wishes",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -23,5 +23,6 @@
     "postcss": "8.4.49",
     "tailwindcss": "3.4.15",
     "typescript": "5.5.4"
-  }
+  },
+  "description": "Create a personalized cinematic birthday film \u2014 falling petals, a 3D letter written by hand with your words, shared with a single link."
 }

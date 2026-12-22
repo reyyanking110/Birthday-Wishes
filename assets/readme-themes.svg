@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1232 196" width="1232" height="196" role="img" aria-label="Five themes: Romantic Burgundy, Champagne Elegance, Midnight Celebration, Soft Pastel, Minimal Ivory">
+  <rect width="1232" height="196" fill="#1a050c"/>
+<g>
+  <rect x="16" y="14" width="224" height="168" rx="16" fill="#6e1423" stroke="#d8b46a" stroke-opacity="0.6"/>
+  <rect x="16" y="14" width="224" height="168" rx="16" fill="#2c0a14" opacity="0.45"/>
+  <circle cx="68" cy="66" r="20" fill="#d8b46a" opacity="0.85"/>
+  <circle cx="108" cy="96" r="13" fill="#d8b46a" opacity="0.55"/>
+  <circle cx="174" cy="54" r="9" fill="#d8b46a" opacity="0.7"/>
+  <text x="128" y="136" text-anchor="middle" font-family="Georgia, 'Playfair Display', serif" font-size="19" fill="#f7efe2">Romantic Burgundy</text>
+  <text x="128" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" font-style="italic" fill="#d8b46a">The original film</text>
+</g>
+<g>
+  <rect x="258" y="14" width="224" height="168" rx="16" fill="#7a4a21" stroke="#e3c07a" stroke-opacity="0.6"/>
+  <rect x="258" y="14" width="224" height="168" rx="16" fill="#241407" opacity="0.45"/>
+  <circle cx="310" cy="66" r="20" fill="#e3c07a" opacity="0.85"/>
+  <circle cx="350" cy="96" r="13" fill="#e3c07a" opacity="0.55"/>
+  <circle cx="416" cy="54" r="9" fill="#e3c07a" opacity="0.7"/>
+  <text x="370" y="136" text-anchor="middle" font-family="Georgia, 'Playfair Display', serif" font-size="19" fill="#f7efe2">Champagne Elegance</text>
+  <text x="370" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" font-style="italic" fill="#e3c07a">Golden-hour glow</text>
+</g>
+<g>
+  <rect x="500" y="14" width="224" height="168" rx="16" fill="#16235c" stroke="#c9d4ff" stroke-opacity="0.6"/>
+  <rect x="500" y="14" width="224" height="168" rx="16" fill="#070b1c" opacity="0.45"/>
+  <circle cx="552" cy="66" r="20" fill="#c9d4ff" opacity="0.85"/>
+  <circle cx="592" cy="96" r="13" fill="#c9d4ff" opacity="0.55"/>
+  <circle cx="658" cy="54" r="9" fill="#c9d4ff" opacity="0.7"/>
+  <text x="612" y="136" text-anchor="middle" font-family="Georgia, 'Playfair Display', serif" font-size="19" fill="#f7efe2">Midnight Celebration</text>
+  <text x="612" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" font-style="italic" fill="#c9d4ff">Starlit &amp; deep</text>
+</g>
+<g>
+  <rect x="742" y="14" width="224" height="168" rx="16" fill="#c98aa5" stroke="#f2d5df" stroke-opacity="0.6"/>
+  <rect x="742" y="14" width="224" height="168" rx="16" fill="#3a2333" opacity="0.45"/>
+  <circle cx="794" cy="66" r="20" fill="#f2d5df" opacity="0.85"/>
+  <circle cx="834" cy="96" r="13" fill="#f2d5df" opacity="0.55"/>
+  <circle cx="900" cy="54" r="9" fill="#f2d5df" opacity="0.7"/>
+  <text x="854" y="136" text-anchor="middle" font-family="Georgia, 'Playfair Display', serif" font-size="19" fill="#f7efe2">Soft Pastel</text>
+  <text x="854" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" font-style="italic" fill="#f2d5df">Gentle &amp; dreamy</text>
+</g>
+<g>
+  <rect x="984" y="14" width="224" height="168" rx="16" fill="#f7efe2" stroke="#8a6d3b" stroke-opacity="0.6"/>
+  <rect x="984" y="14" width="224" height="168" rx="16" fill="#e9e1d2" opacity="0.45"/>
+  <circle cx="1036" cy="66" r="20" fill="#8a6d3b" opacity="0.85"/>
+  <circle cx="1076" cy="96" r="13" fill="#8a6d3b" opacity="0.55"/>
+  <circle cx="1142" cy="54" r="9" fill="#8a6d3b" opacity="0.7"/>
+  <text x="1096" y="136" text-anchor="middle" font-family="Georgia, 'Playfair Display', serif" font-size="19" fill="#4a3520">Minimal Ivory</text>
+  <text x="1096" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" font-style="italic" fill="#7a5c38">Quiet &amp; refined</text>
+</g>
+</svg>

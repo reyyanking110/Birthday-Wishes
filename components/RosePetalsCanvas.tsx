@@ -26,6 +26,8 @@ type Petal = {
   swayAmp: number;
   swayPhase: number;
   swaySpeed: number;
+  flutterPhase: number;
+  flutterSpeed: number;
   sprite: number;
   alpha: number;
 };
@@ -121,9 +123,11 @@ function makePetalSprite(color: string, size: number): HTMLCanvasElement {
 export default function RosePetalsCanvas({
   className = "",
   density = 1,
+  colors = PALETTE,
 }: {
   className?: string;
   density?: number;
+  colors?: string[];
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -145,7 +149,7 @@ export default function RosePetalsCanvas({
     const SPRITE_BASE = 64;
 
     function buildSprites() {
-      sprites = PALETTE.map((c) => makePetalSprite(c, SPRITE_BASE));
+      sprites = (colors.length ? colors : PALETTE).map((c) => makePetalSprite(c, SPRITE_BASE));
     }
 
     function targetCount() {
@@ -174,6 +178,8 @@ export default function RosePetalsCanvas({
         swayAmp: 12 + Math.random() * 30,
         swayPhase: Math.random() * Math.PI * 2,
         swaySpeed: 0.004 + Math.random() * 0.012,
+        flutterPhase: Math.random() * Math.PI * 2,
+        flutterSpeed: 0.02 + Math.random() * 0.05,
         sprite,
         alpha,
       };
@@ -204,8 +210,12 @@ export default function RosePetalsCanvas({
       ctx.globalAlpha = p.alpha;
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot);
-      // squash slightly for a more petal-like, less circular silhouette
-      ctx.scale(1, 0.62);
+      // Petal flutter: the sprite periodically turns edge-on and back,
+      // like a real petal tumbling through air. A touch of velocity
+      // stretch reads as gentle motion blur at speed.
+      const flutter = 0.3 + 0.7 * Math.abs(Math.sin(p.flutterPhase));
+      const stretch = 1 + Math.min(0.3, p.vy * 0.1);
+      ctx.scale(flutter, 0.62 * stretch);
       ctx.drawImage(sprites[p.sprite], -s / 2, -s / 2, s, s);
       ctx.restore();
     }
@@ -215,10 +225,16 @@ export default function RosePetalsCanvas({
       last = now;
       ctx.clearRect(0, 0, width, height);
 
+      // Layered-sine wind: slow gusts breathe through the field so no two
+      // seconds of drift ever follow the same path.
+      const t = now * 0.001;
+      const windX = Math.sin(t * 0.21) * 0.22 + Math.sin(t * 0.073 + 1.7) * 0.34;
+      const windY = Math.sin(t * 0.11 + 0.6) * 0.07;
       for (const p of petals) {
-        p.y += p.vy * dt;
+        p.flutterPhase += p.flutterSpeed * dt;
+        p.y += (p.vy + windY * (0.3 + p.z)) * dt;
         p.swayPhase += p.swaySpeed * dt;
-        p.x += (p.vx + Math.sin(p.swayPhase) * (p.swayAmp * 0.02)) * dt;
+        p.x += (p.vx + windX * (0.35 + p.z) + Math.sin(p.swayPhase) * (p.swayAmp * 0.02)) * dt;
         p.rot += p.rotSpeed * dt;
 
         // recycle seamlessly when off-screen
@@ -264,7 +280,7 @@ export default function RosePetalsCanvas({
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [density]);
+  }, [density, colors]);
 
   return (
     <canvas

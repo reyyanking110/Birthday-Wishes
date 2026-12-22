@@ -2,11 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Theme tokens ("R G B" triplets). The :root values are the default
+ * Romantic Burgundy theme; other themes publish their own values on the
+ * page root via lib/themes.ts `themeStyle()`. Tailwind colors and the
+ * custom classes below all resolve through these variables.
+ */
 :root {
   --font-display: "Playfair Display", Georgia, serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-script: "Dancing Script", "Segoe Script", cursive;
   --font-signature: "Great Vibes", "Brush Script MT", cursive;
+
+  --c-burgundy: 110 20 35;
+  --c-burgundy-deep: 44 10 20;
+  --c-burgundy-rich: 140 28 43;
+  --c-burgundy-ink: 58 10 20;
+  --c-rose-dusty: 183 110 121;
+  --c-rose-soft: 201 138 147;
+  --c-rose-blush: 244 201 211;
+  --c-rose-pale: 249 221 227;
+  --c-ivory: 247 239 226;
+  --c-ivory-warm: 251 245 234;
+  --c-ivory-deep: 239 227 207;
+  --c-champagne: 216 180 106;
+  --c-champagne-light: 232 207 154;
+  --c-champagne-gold: 201 162 75;
+  --c-ink: 59 42 34;
+  --c-ink-soft: 91 70 60;
 }
 
 * {
@@ -17,8 +40,8 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background-color: #1a050c;
-  color: #f7efe2;
+  background-color: rgb(var(--c-burgundy-deep));
+  color: rgb(var(--c-ivory));
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
@@ -40,7 +63,7 @@ body {
 
 /* Soft, elegant text selection */
 ::selection {
-  background: rgba(183, 110, 121, 0.4);
+  background: rgb(var(--c-rose-dusty) / 0.4);
   color: #fff;
 }
 
@@ -48,17 +71,24 @@ body {
 .glass-panel {
   background: linear-gradient(
     160deg,
-    rgba(247, 239, 226, 0.06),
-    rgba(110, 20, 35, 0.12)
+    rgb(var(--c-ivory) / 0.06),
+    rgb(var(--c-burgundy) / 0.14)
   );
-  border: 1px solid rgba(216, 180, 106, 0.18);
+  border: 1px solid rgb(var(--c-champagne) / 0.18);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
 
-/* Gold foil gradient text */
+/* Gold foil gradient text (theme-aware) */
 .gold-text {
-  background: linear-gradient(100deg, #e8cf9a 0%, #d8b46a 35%, #f6e7c1 55%, #c9a24b 80%, #e8cf9a 100%);
+  background: linear-gradient(
+    100deg,
+    rgb(var(--c-champagne-light)) 0%,
+    rgb(var(--c-champagne)) 35%,
+    rgb(var(--c-ivory-warm)) 55%,
+    rgb(var(--c-champagne-gold)) 80%,
+    rgb(var(--c-champagne-light)) 100%
+  );
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -67,13 +97,13 @@ body {
   animation: shimmer 6s linear infinite;
 }
 
-/* Ivory paper texture (subtle) */
+/* Ivory paper texture (subtle, theme-aware) */
 .paper-texture {
-  background-color: #fbf5ea;
+  background-color: rgb(var(--c-ivory-warm));
   background-image:
-    radial-gradient(circle at 20% 15%, rgba(183, 110, 121, 0.05), transparent 40%),
-    radial-gradient(circle at 80% 85%, rgba(110, 20, 35, 0.05), transparent 45%),
-    repeating-linear-gradient(0deg, rgba(120, 90, 60, 0.018) 0px, rgba(120, 90, 60, 0.018) 1px, transparent 1px, transparent 3px);
+    radial-gradient(circle at 20% 15%, rgb(var(--c-rose-dusty) / 0.05), transparent 40%),
+    radial-gradient(circle at 80% 85%, rgb(var(--c-burgundy) / 0.05), transparent 45%),
+    repeating-linear-gradient(0deg, rgb(var(--c-ink) / 0.018) 0px, rgb(var(--c-ink) / 0.018) 1px, transparent 1px, transparent 3px);
 }
 
 /* Heart-shaped floating particle */

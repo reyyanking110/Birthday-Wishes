@@ -1,5 +1,13 @@
 import type { Config } from "tailwindcss";
 
+/**
+ * Palette tokens resolve through CSS custom properties (`--c-*`, "R G B"
+ * triplets defined per theme in lib/themes.ts), so Tailwind opacity
+ * modifiers (bg-burgundy/30, text-rose-blush/80, …) keep working while the
+ * whole experience re-skins per theme.
+ */
+const v = (name: string) => `rgb(var(${name}) / <alpha-value>)`;
+
 const config: Config = {
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
@@ -10,30 +18,30 @@ const config: Config = {
     extend: {
       colors: {
         burgundy: {
-          DEFAULT: "#6e1423",
-          deep: "#2c0a14",
-          rich: "#8c1c2b",
-          ink: "#3a0a14",
+          DEFAULT: v("--c-burgundy"),
+          deep: v("--c-burgundy-deep"),
+          rich: v("--c-burgundy-rich"),
+          ink: v("--c-burgundy-ink"),
         },
         rose: {
-          dusty: "#b76e79",
-          soft: "#c98a93",
-          blush: "#f4c9d3",
-          pale: "#f9dde3",
+          dusty: v("--c-rose-dusty"),
+          soft: v("--c-rose-soft"),
+          blush: v("--c-rose-blush"),
+          pale: v("--c-rose-pale"),
         },
         ivory: {
-          DEFAULT: "#f7efe2",
-          warm: "#fbf5ea",
-          deep: "#efe3cf",
+          DEFAULT: v("--c-ivory"),
+          warm: v("--c-ivory-warm"),
+          deep: v("--c-ivory-deep"),
         },
         champagne: {
-          DEFAULT: "#d8b46a",
-          light: "#e8cf9a",
-          gold: "#c9a24b",
+          DEFAULT: v("--c-champagne"),
+          light: v("--c-champagne-light"),
+          gold: v("--c-champagne-gold"),
         },
         ink: {
-          DEFAULT: "#3b2a22",
-          soft: "#5b463c",
+          DEFAULT: v("--c-ink"),
+          soft: v("--c-ink-soft"),
         },
       },
       fontFamily: {

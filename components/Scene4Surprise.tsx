@@ -4,7 +4,13 @@ import { motion } from "framer-motion";
 import { RotateCcw, Heart } from "lucide-react";
 import { useMemo } from "react";
 
-const HEART_COLORS = ["#f4c9d3", "#e6a7b4", "#b76e79", "#e8cf9a", "#f9dde3"];
+const HEART_COLORS = [
+  "rgb(var(--c-rose-blush))",
+  "rgb(var(--c-rose-soft))",
+  "rgb(var(--c-rose-dusty))",
+  "rgb(var(--c-champagne-light))",
+  "rgb(var(--c-rose-pale))",
+];
 
 function HeartField() {
   const hearts = useMemo(() => {
@@ -34,7 +40,7 @@ function HeartField() {
             animationDelay: `${h.delay}s`,
             animationDuration: `${h.duration}s`,
             opacity: 0.85,
-            filter: "drop-shadow(0 0 6px rgba(244,201,211,0.4))",
+            filter: "drop-shadow(0 0 6px rgb(var(--c-rose-blush) / 0.4))",
           }}
         />
       ))}
@@ -43,9 +49,11 @@ function HeartField() {
 }
 
 export default function Scene4Surprise({
+  closingLine = "Keep Blooming,",
   name,
   onReplay,
 }: {
+  closingLine?: string;
   name: string;
   onReplay: () => void;
 }) {
@@ -59,14 +67,14 @@ export default function Scene4Surprise({
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(60% 50% at 50% 45%, rgba(216,180,106,0.18), transparent 70%)",
+            "radial-gradient(60% 50% at 50% 45%, rgb(var(--c-champagne) / 0.18), transparent 70%)",
         }}
       />
       <div
         className="animate-glowPulse pointer-events-none absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(183,110,121,0.16), transparent 65%)",
+            "radial-gradient(circle, rgb(var(--c-rose-dusty) / 0.16), transparent 65%)",
           filter: "blur(10px)",
         }}
       />
@@ -97,14 +105,14 @@ export default function Scene4Surprise({
           className="gold-text font-script leading-[0.95]"
           style={{ fontSize: "clamp(46px, 12vw, 132px)" }}
         >
-          Keep Blooming,
+          {closingLine}
         </h2>
         <h2
           className="font-script text-rose-blush"
           style={{
             fontSize: "clamp(46px, 12vw, 132px)",
             lineHeight: 1,
-            textShadow: "0 6px 30px rgba(244,201,211,0.3)",
+            textShadow: "0 6px 30px rgb(var(--c-rose-blush) / 0.3)",
           }}
         >
           {name} <span className="text-champagne-light">♡</span>
