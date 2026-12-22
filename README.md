@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/TypeScript-5.5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
   <img src="https://img.shields.io/badge/Framer_Motion-11-0055FF?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion">
-  <img src="https://img.shields.io/badge/No_Database-No_Login-b76e79?style=for-the-badge&logoColor=white" alt="No database, no login">
+  <img src="https://img.shields.io/badge/Short_Links-/b/ayesha-b76e79?style=for-the-badge&logoColor=white" alt="Short personal links like /b/ayesha">
 </p>
 
 <p align="center">
@@ -35,9 +35,9 @@ drift through warm champagne light, a wax-sealed envelope opens in 3D, and a han
 holding a fountain pen writes your letter character by character — then the film
 closes with your signature and a bloom of hearts.
 
-Anyone can make one. No account, no database, no backend: you customize the
-experience in the studio, and the whole surprise travels inside a single link
-you can copy, share, or send anywhere.
+Anyone can make one. No account needed: you customize the experience in the
+studio, and the surprise is shared with a short, personal link —
+`/b/ayesha` — that anyone can open on any device.
 
 ## Live Demo
 
@@ -46,6 +46,7 @@ you can copy, share, or send anywhere.
 | Landing page | [hoor-birthday-surprise.vercel.app](https://hoor-birthday-surprise.vercel.app) |
 | Creation studio | [/create](https://hoor-birthday-surprise.vercel.app/create) |
 | Demo film (default theme & letter) | [/s](https://hoor-birthday-surprise.vercel.app/s) |
+| Personal link example | [/b/ayesha](https://hoor-birthday-surprise.vercel.app/b/ayesha) — the form every generated link takes |
 | Old editor bookmark | [/admin](https://hoor-birthday-surprise.vercel.app/admin) — forwards to `/create` |
 
 ## How It Works
@@ -56,9 +57,9 @@ you can copy, share, or send anywhere.
 3. **Pick a theme** — five coordinated looks, applied live to the letter,
    envelope, typography, petals and background.
 4. **Preview** — watch the film with your words before you share it.
-5. **Generate & share** — copy the link (or use the native share sheet, JSON
-   export included). The receiver simply opens the link — no login, nothing to
-   install.
+5. **Generate & share** — the studio saves your surprise under a short link
+   built from their name (`/b/ayesha`). Copy it (or use the native share
+   sheet). The receiver simply opens the link — no login, nothing to install.
 
 ## The Film
 
@@ -100,8 +101,12 @@ paper, envelope, wax seal, typography, petals, bokeh and vignette all adapt toge
 - **Drafts that keep up** — the studio autosaves to `localStorage`, so a refresh
   or accidental navigation never loses your words (with graceful migration when
   an older draft format is found).
-- **Portable by design** — export/import the customization as JSON, or just share
-  the link. The full config is encoded in the URL hash; there is no server state.
+- **A short link with their name in it** — generated URLs look like
+  `/b/ayesha`: the recipient's name slugified (spaces, capitals, accents and
+  special characters handled safely), with a short numeric suffix when a name
+  is already taken (`/b/ayesha-2`). The configuration is stored server-side
+  under that slug, so the link works on any device — and no encoded JSON ever
+  appears in the URL. Export/import as JSON still works too.
 - **Accessible & calm** — labeled controls, keyboard-friendly theme picker,
   visible focus, and `prefers-reduced-motion` support that settles the film into
   its final frame instantly.
@@ -125,10 +130,16 @@ export interface BirthdayConfig {
 }
 ```
 
-**Shareable links** carry the config in the URL *hash* — `/s#c=<base64url-token>`
-— using UTF-8-safe, URL-safe encoding. The receiver's browser decodes and
-sanitizes it on load; a malformed link simply falls back to the default demo
-instead of breaking. Field limits keep links and letters sane (name ≤ 40,
+**Shareable links** are short slug URLs — `/b/<recipient-name>` (for example
+`/b/ayesha`). The name is slugified client- and server-side: lowercased,
+accents folded (`José → jose`), apostrophes dropped (`O'Neil → oneil`), any
+other characters collapsed to hyphens, and long names capped at a word
+boundary. When a slug is taken, a short suffix is appended (`/b/ayesha-2`).
+The full configuration is stored in Supabase (`birthday_surprises` table,
+keyed by slug; see `supabase/birthday_surprises.sql`) and resolved when the
+link opens — so the surprise works on other devices while the URL stays
+clean and readable. (Pre-slug `/s#c=…` hash links still work for backward
+compatibility.) Field limits keep letters sane (name ≤ 40,
 headline ≤ 48, message ≤ 4 000, closing ≤ 48, signature ≤ 60, caption ≤ 80
 characters).
 
@@ -150,7 +161,7 @@ soundtrack plays instead.
 | Writing engine | Measured `<span>` glyphs + springs | Real glyph positions drive the hand — no fake typing |
 | Icons | **Lucide** | Crisp line icons in the UI chrome |
 | Music | **Web Audio** (generative fallback) | Pad + music-box arpeggio, or your own MP3 — never autoplays |
-| Sharing | **URL hash config** | The whole surprise in one link; no database, API or account |
+| Sharing | **Slug links + Supabase storage** | `/b/ayesha` URLs; the config is stored by slug — no account needed |
 | Hosting | **Vercel** | Production at [hoor-birthday-surprise.vercel.app](https://hoor-birthday-surprise.vercel.app) |
 
 ## Animation Technology
@@ -174,7 +185,9 @@ soundtrack plays instead.
 app/
   page.tsx            Public landing — hero, how it works, themes, CTA
   create/page.tsx     Creation studio — customize, preview, generate & share
-  s/page.tsx          Receiver film — reads #c= config, plays the experience
+  s/page.tsx          Legacy/demo film — reads #c= hash config (older links)
+  b/[slug]/page.tsx   Short-link film — resolves /b/<name> from storage
+  api/surprises/      Create/resolve slug links (POST, GET)
   admin/page.tsx      Legacy editor route — redirects to /create
 components/
   Background          Theme-aware atmospheric wash, bokeh & vignette
@@ -189,7 +202,9 @@ components/
 lib/
   themes.ts           Five themes as CSS-variable sets + petal palettes
   birthdayConfig.ts   BirthdayConfig interface, defaults, sanitizing, limits
-  share.ts            URL-hash encoding, drafts, JSON import/export
+  slug.ts             Recipient name → clean URL slug (+ duplicate suffixes)
+  surprisesServer.ts  Server-side Supabase storage keyed by slug
+  share.ts            Legacy hash codec, drafts, JSON import/export
 public/music/         Drop romantic.mp3 here for a custom soundtrack
 assets/               README artwork (animated SMIL SVGs)
 ```
@@ -214,10 +229,26 @@ npm start
 ## Build & Deployment
 
 Optimized for **Vercel** out of the box — import the repository, keep the default
-Next.js framework preset (`npm run build`), and deploy. No environment variables,
-database or paid services are required; the generated links work on any static
-host because the config lives in the URL hash. Production is live at
+Next.js framework preset (`npm run build`), and deploy. Short links need the
+free [Supabase](https://supabase.com) storage described below; everything
+else (landing, studio, legacy hash links, JSON import/export) works with no
+configuration at all. Production is live at
 **[hoor-birthday-surprise.vercel.app](https://hoor-birthday-surprise.vercel.app)**.
+
+**Enabling `/b/<name>` links** — create the storage table (SQL in
+[`supabase/birthday_surprises.sql`](supabase/birthday_surprises.sql)) in any
+Supabase project, then set two environment variables (Project Settings →
+API) on the deployment:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon/publishable key>
+```
+
+Row Level Security allows the anon key only to read rows by slug and insert
+new ones on that single table. Without these variables the studio explains
+that link creation is unavailable, while drafts, previews, JSON
+import/export and legacy `/s#c=…` links keep working.
 
 If your project enables Vercel Deployment Protection, remember to allow public
 access for the production deployment so recipients can open shared links without
@@ -229,8 +260,9 @@ signing in.
   hearts and scrolling; the letter settles complete and readable.
 - **No autoplay, ever** — audio starts only from the player's play button.
 - **Safe by construction** — every imported or linked config is sanitized and
-  length-capped, themes are validated against the known ids, and all values
-  render as React text (no HTML injection surface).
+  length-capped, themes are validated against the known ids, slugs are
+  validated against a strict pattern before any storage lookup, and all
+  values render as React text (no HTML injection surface).
 - **Responsive & steady** — reserved heights and a loading veil prevent layout
   shift while fonts and glyphs settle.
 - **Honest motion** — transform/opacity-only animation keeps the film at a smooth

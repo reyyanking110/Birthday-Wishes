@@ -5,8 +5,9 @@ import { isThemeId, type ThemeId } from "./themes";
  *
  * One config drives the whole film: the intro headline/name, the hand-written
  * letter, the signature, the closing line and the visual theme. It can come
- * from the `/create` studio (saved as a local draft), from a shareable URL
- * hash (`/s#c=…`), from an imported JSON file, or from these defaults.
+ * from the `/create` studio (saved as a local draft), from a stored slug
+ * link (`/b/<name>`), from a legacy URL hash (`/s#c=…`), from an imported
+ * JSON file, or from these defaults.
  */
 
 export interface BirthdayConfig {

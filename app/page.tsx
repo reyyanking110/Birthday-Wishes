@@ -235,7 +235,7 @@ export default function LandingPage() {
               {
                 icon: Link2,
                 title: "One link, whole surprise",
-                text: "The configuration lives in the URL hash. Copy it, share it natively, or open it anywhere — it just works.",
+                text: "Your link is short and personal — /b/ayesha-style. Copy it, share it natively, or open it anywhere — it just works.",
               },
               {
                 icon: Palette,
