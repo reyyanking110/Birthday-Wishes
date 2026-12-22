@@ -11,6 +11,7 @@ import {
   Eye,
   Heart,
   Link2,
+  Loader2,
   RotateCcw,
   Share2,
   Sparkles,
@@ -33,6 +34,7 @@ import {
   saveDraft,
 } from "@/lib/share";
 import { THEMES, THEME_LIST, getTheme, isThemeId, themeStyle } from "@/lib/themes";
+import { slugifyName } from "@/lib/slug";
 
 const fieldCls =
   "w-full rounded-xl border border-champagne/25 bg-burgundy-ink/60 px-4 py-3 font-serif text-ivory placeholder:text-ivory/35 outline-none transition-colors focus:border-champagne/70 focus:bg-burgundy-deep";
@@ -69,6 +71,8 @@ export default function CreatePage() {
   const [mounted, setMounted] = useState(false);
   const [restoredDraft, setRestoredDraft] = useState(false);
   const [shareUrl, setShareUrl] = useState<string | null>(null);
+  const [generating, setGenerating] = useState(false);
+  const [generateError, setGenerateError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [canShare, setCanShare] = useState(false);
   const [importText, setImportText] = useState("");
@@ -115,12 +119,36 @@ export default function CreatePage() {
     setCopied(false);
   };
 
-  const handleGenerate = () => {
+  const handleGenerate = async () => {
+    if (generating) return;
     const clean = sanitizeConfig(cfg);
     setCfg(clean);
     saveDraft(clean);
-    setShareUrl(buildShareUrl(clean));
+    setShareUrl(null);
     setCopied(false);
+    setGenerateError(null);
+    setGenerating(true);
+    try {
+      const res = await fetch("/api/surprises", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ config: clean }),
+      });
+      const data = (await res.json().catch(() => null)) as {
+        slug?: string;
+        error?: string;
+      } | null;
+      if (!res.ok || !data?.slug) {
+        throw new Error(data?.error || "Your link could not be created.");
+      }
+      setShareUrl(`${window.location.origin}/b/${data.slug}`);
+    } catch {
+      setGenerateError(
+        "We couldn't create your link just now — please check your connection and try again. Your draft is safe on this device."
+      );
+    } finally {
+      setGenerating(false);
+    }
   };
 
   const copyLink = async () => {
@@ -270,7 +298,11 @@ export default function CreatePage() {
           {/* ------------------------------ form ------------------------------ */}
           <section className="glass-panel rounded-[28px] p-6 shadow-2xl sm:p-8" aria-label="Birthday customization form">
             <div className="grid gap-6 sm:grid-cols-2">
-              <Field id="f-name" label="BIRTHDAY PERSON'S NAME">
+              <Field
+                id="f-name"
+                label="BIRTHDAY PERSON'S NAME"
+                hint={`Your link will look like /b/${slugifyName(cfg.name)}`}
+              >
                 <input
                   id="f-name"
                   value={cfg.name}
@@ -422,11 +454,17 @@ export default function CreatePage() {
               <button
                 type="button"
                 onClick={handleGenerate}
-                className="inline-flex items-center gap-2 rounded-full border border-champagne/60 bg-burgundy/70 px-7 py-3.5 font-serif text-ivory transition-all hover:border-champagne hover:bg-burgundy"
+                disabled={generating}
+                aria-busy={generating}
+                className="inline-flex items-center gap-2 rounded-full border border-champagne/60 bg-burgundy/70 px-7 py-3.5 font-serif text-ivory transition-all hover:border-champagne hover:bg-burgundy disabled:cursor-wait disabled:opacity-70"
                 style={{ fontSize: 16.5 }}
               >
-                <Sparkles size={17} className="text-champagne-light" />
-                Generate Birthday Surprise
+                {generating ? (
+                  <Loader2 size={17} className="animate-spin text-champagne-light" />
+                ) : (
+                  <Sparkles size={17} className="text-champagne-light" />
+                )}
+                {generating ? "Creating your link…" : "Generate Birthday Surprise"}
               </button>
               <button
                 type="button"
@@ -448,6 +486,11 @@ export default function CreatePage() {
             <p className="mt-3 font-serif text-[13px] italic text-ivory/45">
               Your draft autosaves in this browser — no account needed.
             </p>
+            {generateError && (
+              <p role="alert" className="mt-3 font-serif text-sm italic text-rose-blush">
+                {generateError}
+              </p>
+            )}
 
             {/* share panel */}
             <AnimatePresence>
@@ -504,8 +547,9 @@ export default function CreatePage() {
                   </div>
                   <p className="mt-4 flex items-start gap-2 font-serif text-[13.5px] italic leading-relaxed text-ivory/55">
                     <Heart size={13} className="mt-1 shrink-0 text-rose-dusty" fill="currentColor" />
-                    The entire surprise lives inside this link — anyone who opens
-                    it sees exactly what you made. No account, no server.
+                    Your surprise is saved under this short personal link —
+                    anyone who opens it, on any device, sees exactly what
+                    you made. No account needed.
                   </p>
                 </motion.div>
               )}

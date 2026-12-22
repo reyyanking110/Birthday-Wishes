@@ -7,12 +7,15 @@ import {
 } from "./birthdayConfig";
 
 /**
- * Shareable-link + draft persistence.
+ * Share links, draft persistence, and JSON import/export.
  *
- * A whole BirthdayConfig is serialized into a compact, URL-safe token and
- * carried in the URL **hash** (`/s#c=<token>`), so the surprise works with no
- * database, no API and no account — opening the link rehydrates the exact
- * customized experience on the receiver's device.
+ * Generated links are short and readable — `/b/ayesha` — built from the
+ * recipient's name slug (see `lib/slug.ts`); the configuration is stored
+ * server-side under that slug (see `lib/surprisesServer.ts`).
+ *
+ * The hash codec below (`/s#c=<token>`) is kept for backward compatibility
+ * with links generated before slug links existed, and for the in-studio
+ * full-film preview. New shareable URLs never expose encoded JSON.
  */
 
 function bytesToBase64Url(bytes: Uint8Array): string {
@@ -52,7 +55,15 @@ export function decodeConfig(token: string): BirthdayConfig | null {
   }
 }
 
-/** Full shareable URL for a config, e.g. https://…/s#c=eyJ2Ijox… */
+/** Short readable share URL for a stored surprise, e.g. https://…/b/ayesha */
+export function buildSlugUrl(slug: string, origin?: string): string {
+  const base =
+    origin ??
+    (typeof window !== "undefined" ? window.location.origin : "");
+  return `${base}/b/${slug}`;
+}
+
+/** Legacy hash URL for a config, e.g. https://…/s#c=eyJ2Ijox… (back-compat + preview). */
 export function buildShareUrl(cfg: BirthdayConfig, origin?: string): string {
   const base =
     origin ??
