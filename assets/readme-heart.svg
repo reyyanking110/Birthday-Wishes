@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72" role="img" aria-label="heart">
+  <defs>
+    <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2b8c6"/>
+      <stop offset="0.55" stop-color="#d47f8f"/>
+      <stop offset="1" stop-color="#9c2a3b"/>
+    </linearGradient>
+  </defs>
+  <circle cx="36" cy="34" r="21" fill="#b76e79" opacity="0.12">
+    <animate attributeName="opacity" values="0.08;0.18;0.08" dur="2.2s" repeatCount="indefinite"/>
+    <animate attributeName="r" values="20;24;20" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+  <g transform="translate(36,34)">
+    <animateTransform attributeName="transform" type="scale" values="1;1.14;1" dur="2.2s" repeatCount="indefinite" additive="sum"/>
+    <path transform="scale(1.55) translate(0,3)" d="M0,10 C-9,2 -14,-3 -14,-8 C-14,-13 -10.5,-16 -6.4,-16 C-3.4,-16 -1,-14.2 0,-11.8 C1,-14.2 3.4,-16 6.4,-16 C10.5,-16 14,-13 14,-8 C14,-3 9,2 0,10 Z" fill="url(#hg)"/>
+  </g>
+</svg>
